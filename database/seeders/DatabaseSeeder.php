@@ -18,8 +18,17 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+          'name' => 'Admin',
+          'email' => 'admin@example.com',
+          'password' => bcrypt('password'),
+]);
+
+foreach (range(1, 5) as $i) {
+    Post::create([
+        'title' => "Parauga ieraksts $i",
+        'description' => 'Šis ir parauga apraksts.',
+        'image_path' => "https://picsum.photos/seed/$i/600/400",
+    ]);
+}
     }
 }
